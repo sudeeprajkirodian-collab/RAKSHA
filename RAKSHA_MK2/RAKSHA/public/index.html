@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05080c"><meta name="description" content="RAKSHA MK-II rover command and monitoring interface">
+  <title>RAKSHA // MK-II COMMAND</title>
+  <link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanline"></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">R<span> //</span></span><span><b>RAKSHA</b><small>MK-II · FIELD COMMAND SYSTEM</small></span></a>
+    <div class="top-center"><span class="live-dot" id="connectionDot"></span><span id="connectionText">DEVICE LINK · WAITING</span><span class="top-divider">/</span><span id="utcClock">--:--:-- UTC</span></div>
+    <div class="top-actions"><span class="build-tag">BUILD 2.0.0</span><button class="btn btn-quiet" id="demoBtn">RUN UI DEMO</button></div>
+  </header>
+  <aside class="rail"><a class="rail-logo" href="#top">R.</a><a href="#overview" title="Overview">◫</a><a href="#navigation" title="Navigation">⌖</a><a href="#platform" title="Platform">⬡</a><a href="#modules" title="Modules">▦</a><a href="#mission-log" title="Mission log">≡</a><span class="rail-bottom">MK-II</span></aside>
+  <main id="top" class="main">
+    <section class="page-heading"><div><div class="eyebrow">AUTONOMOUS FIELD SYSTEMS <i>/</i> COMMAND INTERFACE</div><h1>FIELD OPERATIONS <em>CONSOLE</em></h1><p>Live situational awareness · GNSS navigation · platform health · field observations</p></div><div class="system-state"><span class="eyebrow">SYSTEM STATE</span><strong id="systemState">AWAITING TELEMETRY</strong><small id="systemSub">No authenticated device packet received</small></div></section>
+    <section class="metrics" id="overview">
+      <article class="metric"><div class="metric-label">GNSS POSITION <span>⌖</span></div><strong id="gpsMetric">NO FIX</strong><small id="gpsSub">Waiting for coordinates</small></article>
+      <article class="metric"><div class="metric-label">POWER STORAGE <span>ϟ</span></div><strong id="batteryMetric">— V</strong><small>Battery telemetry</small></article>
+      <article class="metric"><div class="metric-label">PROPULSION <span>◉</span></div><strong id="propulsionMetric">UNKNOWN</strong><small>Six-wheel rocker-bogie platform</small></article>
+      <article class="metric"><div class="metric-label">INDUCTION SENSOR <span>⌁</span></div><strong id="detectorMetric">—</strong><small>Detector signal · telemetry only</small></article>
+      <article class="metric"><div class="metric-label">CONTROLLER TEMP <span>♨</span></div><strong id="tempMetric">— °C</strong><small>ESP32 thermal telemetry</small></article>
+    </section>
+    <section class="work-grid" id="navigation">
+      <article class="panel map-panel"><div class="panel-head"><div><span class="section-no">01 / NAVIGATION</span><h2>LIVE POSITION MAP</h2></div><div class="map-tools"><select id="mapLayer" aria-label="Map layer"><option value="street">LIGHT OSM</option><option value="dark">DARK OSM</option><option value="satellite">SATELLITE</option><option value="cyan">CYAN / NIGHT</option></select><button class="btn btn-small" id="centerMap">CENTER ↗</button><button class="btn btn-small" id="homeBtn">SET HOME</button></div></div><div id="map" aria-label="Interactive rover map"></div><div class="map-foot"><span>MAP CLICK · ADD FIELD OBSERVATION</span><span id="mapCoords">CURSOR: —</span></div></article>
+      <article class="panel rover-panel" id="platform"><div class="panel-head"><div><span class="section-no">02 / PLATFORM</span><h2>ROVER VISUALIZATION</h2></div><span class="status-pill" id="roverPill">STANDBY</span></div><div class="model-wrap"><div class="model-hud">LIVE MODEL <span>6WD / ROCKER-BOGIE</span></div><canvas id="roverCanvas" aria-label="Interactive 3D six-wheel rocker-bogie rover model"></canvas><div class="model-controls"><button class="btn btn-small" id="modelReset">RESET VIEW</button><button class="btn btn-small" id="autoRotate">AUTO ROTATE: ON</button></div><div class="model-caption">DRAG TO ROTATE · SCROLL TO ZOOM · 360° VIEW</div></div><div class="rover-specs"><span>CHASSIS <b>BLACK / ARMOUR</b></span><span>CONFIG <b>6-WHEEL R-B</b></span><span>MODEL <b>INTERACTIVE</b></span></div></article>
+    </section>
+    <section class="lower-grid">
+      <article class="panel modules-panel" id="modules"><div class="panel-head"><div><span class="section-no">03 / SUBSYSTEMS</span><h2>MODULE DIAGNOSTICS</h2></div><span class="subtle">LIVE STATUS ONLY</span></div><div class="module-grid" id="moduleGrid">
+        <div class="module" data-module="gps"><span class="module-icon">⌖</span><div><b>GNSS / GPS</b><small>Position receiver</small></div><strong>NO DATA</strong></div>
+        <div class="module" data-module="camera"><span class="module-icon">▣</span><div><b>CAMERA</b><small>Video link</small></div><strong>NOT CONFIGURED</strong></div>
+        <div class="module" data-module="electronics"><span class="module-icon">⌘</span><div><b>ELECTRONICS</b><small>Controller / power</small></div><strong>NO DATA</strong></div>
+        <div class="module" data-module="motors"><span class="module-icon">◉</span><div><b>MOTOR SYSTEM</b><small>Drive telemetry</small></div><strong>NO DATA</strong></div>
+        <div class="module" data-module="metal_detector"><span class="module-icon">⌁</span><div><b>METAL DETECTOR</b><small>Sensor telemetry</small></div><strong>NO DATA</strong></div>
+        <div class="module" data-module="radio"><span class="module-icon">⌁</span><div><b>RADIO LINK</b><small>Control link</small></div><strong>NO DATA</strong></div>
+      </div><div class="panel-note">A module is marked online only when its status is supplied by the connected device. This interface does not infer hardware health.</div></article>
+      <article class="panel camera-panel"><div class="panel-head"><div><span class="section-no">04 / OPTICS</span><h2>CAMERA MONITOR</h2></div><span class="status-pill" id="cameraPill">NOT CONFIGURED</span></div><div class="camera-screen" id="cameraScreen"><div class="camera-cross">＋</div><div class="camera-placeholder"><span class="camera-symbol">▣</span><b>VIDEO INPUT STANDBY</b><small>Configure a camera stream URL below</small></div><div class="camera-corners"></div></div><div class="camera-config"><input id="cameraUrl" type="url" placeholder="https://… or supported stream URL" aria-label="Camera stream URL"><button class="btn btn-small" id="cameraConnect">LOAD</button></div><p class="tiny-note">Browser-compatible HTTP(S) video or MJPEG stream required. Some radio receiver feeds cannot be embedded directly.</p></article>
+    </section>
+    <section class="lower-grid log-grid">
+      <article class="panel observation-panel"><div class="panel-head"><div><span class="section-no">05 / FIELD INTELLIGENCE</span><h2>OBSERVATION REGISTER</h2></div><button class="btn btn-small" id="exportCsv">EXPORT CSV ↓</button></div><div class="obs-summary"><div><small>PINNED OBSERVATIONS</small><strong id="obsCount">00</strong></div><div><small>HOME POSITION</small><strong id="homeState">NOT SET</strong></div><div><small>LAST MARK</small><strong id="lastMark">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>REF</th><th>LATITUDE / LONGITUDE</th><th>MGRS</th><th>FROM HOME</th><th>BEARING</th><th>TYPE</th></tr></thead><tbody id="observationRows"><tr><td colspan="6" class="empty-row">NO OBSERVATIONS LOGGED · CLICK THE MAP TO PLACE A MARKER</td></tr></tbody></table></div><div class="pin-instructions">SELECT THE MAP TO DROP A LOCATION MARKER. Coordinates, MGRS, range and bearing are calculated from the saved home position.</div></article>
+      <article class="panel telemetry-panel"><div class="panel-head"><div><span class="section-no">06 / DEVICE LINK</span><h2>TELEMETRY FEED</h2></div><span class="status-pill" id="telemetryPill">DISCONNECTED</span></div><div class="telemetry-body"><div class="telemetry-line"><span>LAST PACKET</span><b id="lastPacket">NEVER</b></div><div class="telemetry-line"><span>ALTITUDE</span><b id="altMetric">— m</b></div><div class="telemetry-line"><span>SATELLITES</span><b id="satMetric">—</b></div><div class="telemetry-line"><span>HEADING</span><b id="headingMetric">—°</b></div><div class="telemetry-line"><span>API ENDPOINT</span><b>/api/telemetry</b></div></div><div class="endpoint"><small>DEVICE POST FORMAT</small><code>{ "lat": 33.60, "lon": 74.13 }</code><small>Authenticate using the X-Device-Token header when configured.</small></div></article>
+    </section>
+    <footer><span>RAKSHA MK-II <i>·</i> FIELD COMMAND INTERFACE</span><span>DATA IS LIVE ONLY WHEN RECEIVED FROM YOUR DEVICE <i>·</i> <span id="footerClock">—</span></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</body></html>

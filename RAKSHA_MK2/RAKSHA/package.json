@@ -1,0 +1,10 @@
+{
+  "name": "raksha-mk2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "RAKSHA MK-II rover command and monitoring interface",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2" }
+}
